@@ -15,7 +15,6 @@ using Artificial Neural Networks (ANNs) with Keras/TensorFlow.
 - [Stability Classification](#stability-classification)
 - [Fault Detection](#fault-detection)
 - [Fault Type Classification](#fault-type-classification)
-- [Model Usage](#model-usage)
 - [Key Results](#key-results)
 
 ---
@@ -104,32 +103,6 @@ This notebook covers the end-to-end process of:
 
 ---
 
-## Model Usage
-### Fault Detection
-```python
-from tensorflow.keras.models import load_model
-import numpy as np
-# Load model
-model = load_model('fault_detection_model.h5')
-# Example input: [Ia, Ib, Ic, Va, Vb, Vc]
-data = np.array([[Ia, Ib, Ic, Va, Vb, Vc]])
-# Apply the same scaler as used in training
-scaled = scaler.transform(data)
-pred = model.predict(scaled)
-print('Fault' if np.round(pred)[0][0] == 1 else 'No Fault')
-```
-
-### Fault Type Classification
-```python
-model = load_model('fault_classification_model.h5')
-# Only run if fault detected
-pred = model.predict(scaled)
-fault_types = ['No Fault', 'LG Fault', 'LL Fault', 'LLG Fault', 'LLL Fault', 'LLLG Fault']
-print(fault_types[np.argmax(pred)])
-```
-
----
-
 ## Key Results & Highlights
 - **All models use ANNs with dropout for regularization.**
 - **Feature scaling is critical** for model performance.
@@ -138,14 +111,3 @@ print(fault_types[np.argmax(pred)])
 - **Models are saved and can be loaded for real-time prediction.**
 
 ---
-
-## Requirements
-- Python 3.x
-- pandas, numpy, matplotlib, seaborn
-- scikit-learn
-- tensorflow/keras
-
----
-
-## Citation
-If you use this notebook or models, please cite the original dataset sources and this repository. 
